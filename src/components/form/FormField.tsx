@@ -1,16 +1,17 @@
-import { useController } from 'react-hook-form';
+import { useController, type Control } from 'react-hook-form';
 
 import { MenuItem, InputLabel, FormHelperText } from '@mui/material';
 
 import type { Field } from '@/api/types';
 
 import { StyledTextField, StyledFormControl, StyledSelect, FieldWrapper } from './FormStyles';
+import type { FormData, ValidationRule } from './types';
 
 interface FormFieldProps {
   field: Field;
-  control: any;
+  control: Control<FormData>;
   name: string;
-  rules?: any;
+  rules?: ValidationRule;
 }
 
 const FormField = ({ field, control, name, rules }: FormFieldProps) => {

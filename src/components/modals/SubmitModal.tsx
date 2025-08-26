@@ -1,3 +1,5 @@
+import { useFormContext } from 'react-hook-form';
+
 import { Button, DialogTitle, DialogContent, DialogActions, Typography } from '@mui/material';
 
 import type { SchemaData } from '@/api/types';
@@ -18,11 +20,13 @@ import {
 interface SubmitModalProps {
   open: boolean;
   onClose: () => void;
-  formData: FormData;
   schema: SchemaData;
 }
 
-const SubmitModal = ({ open, onClose, formData, schema }: SubmitModalProps) => {
+const SubmitModal = ({ open, onClose, schema }: SubmitModalProps) => {
+  const { watch } = useFormContext<FormData>();
+  const formData = watch();
+
   const getFieldValue = (fieldName: string) => {
     const value = formData[fieldName];
     if (value === undefined || value === '') {

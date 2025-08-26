@@ -1,45 +1,30 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import type { Control, FieldErrors, UseFormHandleSubmit } from 'react-hook-form';
 
 import type { SchemaData } from '@/api/types';
+import { formatFieldName } from '@/utils/utils';
 
 import type { FormData, ValidationRule } from './types';
 
-interface UseFormLogicReturn {
-  control: Control<FormData>;
-  handleSubmit: UseFormHandleSubmit<FormData>;
-  errors: FieldErrors<FormData>;
-  isValid: boolean;
-  isDirty: boolean;
-  validationRules: Record<string, ValidationRule>;
-  onSubmit: (data: FormData) => void;
-  modalOpen: boolean;
-  setModalOpen: (open: boolean) => void;
-  submittedData: FormData | null;
-  resetForm: () => void;
-}
-
-export const useFormLogic = (schema: SchemaData): UseFormLogicReturn => {
+export const useFormLogic = (schema: SchemaData) => {
   const [modalOpen, setModalOpen] = useState(false);
-  const [submittedData, setSubmittedData] = useState<FormData | null>(null);
 
   const createValidationRules = (): Record<string, ValidationRule> => {
     const rules: Record<string, ValidationRule> = {};
 
     schema.forEach(section => {
       section.fields?.forEach(field => {
-        const fieldName = `${section.title?.toLowerCase().replace(/\s+/g, '_')}_${field.label?.toLowerCase().replace(/\s+/g, '_')}`;
+        const fieldName = formatFieldName(section.title, field.label);
         const fieldRules: ValidationRule = {};
 
         if (field.rules?.required?.value) {
-          fieldRules.required = field.rules.required.error_message || 'This field is required';
+          fieldRules.required = field.rules.required.error_message;
         }
 
         if (field.rules?.min?.value !== null && field.rules?.min?.value !== undefined) {
           if (field.type === 'input_number') {
             fieldRules.min = {
-              value: field.rules.min.value,
+              value: +field.rules.min.value,
               message:
                 field.rules.min.error_message?.replace(
                   '{{value}}',
@@ -48,7 +33,7 @@ export const useFormLogic = (schema: SchemaData): UseFormLogicReturn => {
             };
           } else {
             fieldRules.minLength = {
-              value: field.rules.min.value,
+              value: +field.rules.min.value,
               message:
                 field.rules.min.error_message?.replace(
                   '{{value}}',
@@ -61,7 +46,7 @@ export const useFormLogic = (schema: SchemaData): UseFormLogicReturn => {
         if (field.rules?.max?.value !== null && field.rules?.max?.value !== undefined) {
           if (field.type === 'input_number') {
             fieldRules.max = {
-              value: field.rules.max.value,
+              value: +field.rules.max.value,
               message:
                 field.rules.max.error_message?.replace(
                   '{{value}}',
@@ -70,7 +55,7 @@ export const useFormLogic = (schema: SchemaData): UseFormLogicReturn => {
             };
           } else {
             fieldRules.maxLength = {
-              value: field.rules.max.value,
+              value: +field.rules.max.value,
               message:
                 field.rules.max.error_message?.replace(
                   '{{value}}',
@@ -81,8 +66,8 @@ export const useFormLogic = (schema: SchemaData): UseFormLogicReturn => {
         }
 
         if (field.rules?.regex?.value) {
-          fieldRules.pattern = {
-            value: new RegExp(field.rules.regex.value),
+          fieldRules.regex = {
+            value: new RegExp(field.rules.regex.value as string),
             message: field.rules.regex.error_message || 'Invalid format'
           };
         }
@@ -98,38 +83,23 @@ export const useFormLogic = (schema: SchemaData): UseFormLogicReturn => {
 
   const validationRules = createValidationRules();
 
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors, isValid, isDirty }
-  } = useForm<FormData>({
+  const formMethods = useForm<FormData>({
     mode: 'all',
     defaultValues: {}
   });
 
-  const onSubmit = (data: FormData) => {
-    console.log('Form submitted:', data);
-    setSubmittedData(data);
+  const { reset } = formMethods;
+
+  const onSubmit = () => {
     setModalOpen(true);
   };
 
-  const resetForm = () => {
-    reset();
-    setSubmittedData(null);
-  };
-
   return {
-    control,
-    handleSubmit,
-    errors,
-    isValid,
-    isDirty,
+    ...formMethods,
     validationRules,
     onSubmit,
     modalOpen,
     setModalOpen,
-    submittedData,
-    resetForm
+    reset
   };
 };

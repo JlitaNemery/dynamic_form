@@ -9,11 +9,11 @@ const Home = () => {
   const displayError = error || (!loading && !schema);
   return (
     <Stack
-      direction="column"
-      spacing={2}
-      alignItems="center"
-      justifyContent="center"
-      height="100vh"
+      sx={{
+        height: '100vh',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}
     >
       {loading && <CircularProgress />}
       {displayError && <Error refetch={refetch} />}

@@ -7,16 +7,14 @@ import {
   Stack,
   TextField,
   Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  FormHelperText
+  FormControl
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const FormContainer = styled(Container)(({ theme }) => ({
-  maxWidth: 'sm'
-}));
+export const FormContainer = styled(Container)({
+  maxWidth: 'sm',
+  height: '100%'
+});
 
 export const FormWrapper = styled(Box)(({ theme }) => ({
   paddingTop: theme.spacing(4),
@@ -50,24 +48,24 @@ export const RequiredFieldsNote = styled(Typography)(({ theme }) => ({
   textAlign: 'center'
 }));
 
-export const RequiredFieldsStack = styled(Stack)(({ theme }) => ({
+export const RequiredFieldsStack = styled(Stack)({
   alignItems: 'flex-start'
-}));
+});
 
-export const StyledTextField = styled(TextField)(({ theme }) => ({
+export const StyledTextField = styled(TextField)({
   width: '100%',
   height: '76px'
-}));
+});
 
-export const StyledFormControl = styled(FormControl)(({ theme }) => ({
+export const StyledFormControl = styled(FormControl)({
   width: '100%',
   height: '76px'
-}));
+});
 
-export const StyledSelect = styled(Select)(({ theme }) => ({
+export const StyledSelect = styled(Select)({
   width: '100%'
-}));
+});
 
-export const FieldWrapper = styled('div')(({ theme }) => ({
+export const FieldWrapper = styled('div')({
   marginBottom: '16px'
-}));
+});

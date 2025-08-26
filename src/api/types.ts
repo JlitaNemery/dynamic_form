@@ -1,5 +1,5 @@
 export interface Rule {
-  value?: any;
+  value?: boolean | number | string | null;
   error_message?: string;
 }
 

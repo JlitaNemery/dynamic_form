@@ -6,5 +6,5 @@ export interface ValidationRule {
   max?: { value: number; message: string };
   minLength?: { value: number; message: string };
   maxLength?: { value: number; message: string };
-  pattern?: { value: RegExp; message: string };
+  regex?: { value: RegExp; message: string };
 }

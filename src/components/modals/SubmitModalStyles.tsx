@@ -1,12 +1,12 @@
 import { Dialog, Typography, Box, Divider } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const ModalDialog = styled(Dialog)(({ theme }) => ({
+export const ModalDialog = styled(Dialog)({
   '& .MuiDialog-paper': {
     maxWidth: 'md',
     width: '100%'
   }
-}));
+});
 
 export const ModalContent = styled(Box)(({ theme }) => ({
   marginTop: theme.spacing(2)
