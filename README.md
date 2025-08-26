@@ -18,4 +18,4 @@
 
 # live app
 
-go to `https://dynamic-form-ivory-nine.vercel.app`
+[Live app](https://dynamic-form-ivory-nine.vercel.app)
