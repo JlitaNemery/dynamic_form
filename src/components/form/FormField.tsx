@@ -1,6 +1,7 @@
 import { useController, type Control } from 'react-hook-form';
 
-import { MenuItem, InputLabel, FormHelperText } from '@mui/material';
+import { Clear as ClearIcon } from '@mui/icons-material';
+import { MenuItem, InputLabel, FormHelperText, IconButton, InputAdornment } from '@mui/material';
 
 import type { Field } from '@/api/types';
 
@@ -14,6 +15,16 @@ interface FormFieldProps {
   rules?: ValidationRule;
 }
 
+const ClearButton = ({ handleClear }: { handleClear: () => void }) => {
+  return (
+    <InputAdornment position="end">
+      <IconButton aria-label="clear field" onClick={handleClear} edge="end" size="small">
+        <ClearIcon />
+      </IconButton>
+    </InputAdornment>
+  );
+};
+
 const FormField = ({ field, control, name, rules }: FormFieldProps) => {
   const {
     field: { onChange, value, onBlur },
@@ -23,6 +34,10 @@ const FormField = ({ field, control, name, rules }: FormFieldProps) => {
     control,
     rules
   });
+
+  const handleClear = () => {
+    onChange('');
+  };
 
   const renderField = () => {
     switch (field.type) {
@@ -37,6 +52,11 @@ const FormField = ({ field, control, name, rules }: FormFieldProps) => {
             helperText={error?.message}
             variant="outlined"
             size="medium"
+            slotProps={{
+              input: {
+                endAdornment: value && <ClearButton handleClear={handleClear} />
+              }
+            }}
           />
         );
 
@@ -52,6 +72,11 @@ const FormField = ({ field, control, name, rules }: FormFieldProps) => {
             helperText={error?.message}
             variant="outlined"
             size="medium"
+            slotProps={{
+              input: {
+                endAdornment: value && <ClearButton handleClear={handleClear} />
+              }
+            }}
           />
         );
 
@@ -92,6 +117,11 @@ const FormField = ({ field, control, name, rules }: FormFieldProps) => {
             variant="outlined"
             size="medium"
             sx={{ height: '145px' }}
+            slotProps={{
+              input: {
+                endAdornment: value && <ClearButton handleClear={handleClear} />
+              }
+            }}
           />
         );
 
