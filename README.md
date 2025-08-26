@@ -2,7 +2,7 @@
 
 - this is a dynamic form app
 
-# Desitions
+# Decisions
 
 - created a useGetSchema hook to get the schema and also have a fetch function to use on error component
 - created an error component and render it if failed to get the schema
