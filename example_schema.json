@@ -1,0 +1,137 @@
+[
+  {
+    "title": "Personal Info",
+    "fields": [
+      {
+        "type": "input",
+        "label": "First Name",
+        "rules": {
+          "required": {
+            "value": true,
+            "error_message": "This filed is required"
+          },
+          "min": {
+            "value": 3,
+            "error_message": "Please enter a name of at least {{value}} latters"
+          },
+          "max": {
+            "value": 15,
+            "error_message": "Please enter a name of at most {{value}} latters"
+          },
+          "regex": {
+            "value": "^[A-Za-z]+$",
+            "error_message": "This field should only contains latters"
+          }
+        }
+      },
+      {
+        "type": "input",
+        "label": "Last Name",
+        "rules": {
+          "required": {
+            "value": true,
+            "error_message": "This filed is required"
+          },
+          "min": {
+            "value": 3,
+            "error_message": "Please enter a name of at least {{value}} latters"
+          },
+          "max": {
+            "value": 15,
+            "error_message": "Please enter a name of at most {{value}} latters"
+          },
+          "regex": {
+            "value": "^[A-Za-z]+$",
+            "error_message": "This field should only contains latters"
+          }
+        }
+      },
+      {
+        "type": "input",
+        "label": "Email",
+        "rules": {
+          "required": {
+            "value": true,
+            "error_message": "This filed is required"
+          },
+          "min": {
+            "value": 0,
+            "error_message": "Please enter an email of at least {{value}} latters"
+          },
+          "max": {
+            "value": 10,
+            "error_message": "Please enter an email of at most {{value}} latters"
+          },
+          "regex": {
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "error_message": "This field should only contains email format"
+          }
+        }
+      },
+      {
+        "type": "select",
+        "label": "Gender",
+        "options": [
+          {
+            "key": "Male",
+            "value": "M"
+          },
+          {
+            "key": "Female",
+            "value": "F"
+          }
+        ],
+        "rules": {
+          "required": {
+            "value": true,
+            "error_message": "This filed is required"
+          },
+          "min": null,
+          "max": null,
+          "regex": null
+        }
+      },
+      {
+        "type": "input_number",
+        "label": "Age",
+        "rules": {
+          "required": {
+            "value": true,
+            "error_message": "This filed is required"
+          },
+          "min": {
+            "value": 10,
+            "error_message": "Please enter a value of at least {{value}}"
+          },
+          "max": {
+            "value": 90,
+            "error_message": "Please enter a value of at most {{value}}"
+          },
+          "regex": {
+            "value": "^[0-9]+$",
+            "error_message": "This field should only contains only numbers"
+          }
+        }
+      },
+      {
+        "type": "textarea",
+        "label": "Your Request",
+        "rules": {
+          "required": {
+            "value": true,
+            "error_message": "This filed is required"
+          },
+          "min": {
+            "value": 5,
+            "error_message": "Please enter a name of at least {{value}} latters"
+          },
+          "max": {
+            "value": 2000,
+            "error_message": "Please enter a name of at most {{value}} latters"
+          },
+          "regex": null
+        }
+      }
+    ]
+  }
+]
